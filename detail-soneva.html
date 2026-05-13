@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soneva Jani Overwater — Детальная информация</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Syne:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: linear-gradient(135deg, #021a3b, #003d66);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(0, 40, 70, 0.75);
+      padding: 1rem 0;
+      border-bottom: 2px solid #00f7ff;
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #00f7ff, #00d0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      cursor: pointer;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      color: #a0ffff;
+    }
+
+    .breadcrumb a {
+      color: #00f7ff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .hero-section {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-image {
+      position: relative;
+      border-radius: 2rem;
+      overflow: hidden;
+      height: 400px;
+      box-shadow: 0 20px 50px rgba(0, 247, 255, 0.4);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hotel-header {
+      padding: 2rem;
+      background: linear-gradient(145deg, #0e527a, #003755);
+      border-radius: 2rem;
+      border: 2px solid rgba(0, 247, 255, 0.5);
+    }
+
+    .hotel-title {
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(120deg, #c0ffff, #00f0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .rating .star {
+      color: #ffcc00;
+    }
+
+    .price-section {
+      background: rgba(0, 200, 230, 0.2);
+      padding: 1.5rem;
+      border-radius: 1.5rem;
+      margin-top: 1.5rem;
+      border: 1px solid #00ffff;
+    }
+
+    .price-label {
+      color: #a0ffff;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .price-value {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #ffe484;
+    }
+
+    .price-per-night {
+      color: #a0ffff;
+      font-size: 0.9rem;
+    }
+
+    .gallery {
+      margin-bottom: 3rem;
+    }
+
+    .gallery-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(120deg, #c0ffff, #00f0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.5rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      border-radius: 1.5rem;
+      overflow: hidden;
+      height: 200px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 10px 30px rgba(0, 200, 255, 0.2);
+      border: 2px solid transparent;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px) scale(1.05);
+      border-color: #00f7ff;
+      box-shadow: 0 20px 50px rgba(0, 247, 255, 0.5);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .info-section {
+      background: linear-gradient(145deg, #0e527a, #003755);
+      border: 2px solid rgba(0, 247, 255, 0.3);
+      border-radius: 2rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .info-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #ffff88;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .info-card {
+      background: rgba(0, 100, 150, 0.3);
+      border: 1px solid #00ffff;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .info-card-value {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #00ffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-card-label {
+      color: #a0ffff;
+      font-size: 0.95rem;
+    }
+
+    .description {
+      line-height: 1.8;
+      color: #e0ffff;
+      font-size: 1.05rem;
+    }
+
+    .facilities-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .facility-item {
+      background: rgba(0, 200, 230, 0.2);
+      border: 1px solid #00ffff;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: all 0.3s;
+    }
+
+    .facility-item:hover {
+      background: rgba(0, 200, 230, 0.35);
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+      transform: translateX(10px);
+    }
+
+    .facility-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #00ffff, #00b3cc);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #002;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 2rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(95deg, #00e0ff, #0088ff);
+      color: #011a2b;
+      box-shadow: 0 6px 0 #005c8a;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 0 #005c8a;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(95deg, #ffcc44, #ffaa00);
+      color: #002;
+      border: 2px solid transparent;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 20px rgba(255, 180, 0, 0.5);
+    }
+
+    .testimonials {
+      background: linear-gradient(145deg, #0e527a, #003755);
+      border: 2px solid rgba(0, 247, 255, 0.3);
+      border-radius: 2rem;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    .testimonial {
+      background: rgba(0, 100, 150, 0.2);
+      border-left: 4px solid #00ffff;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      color: #e0ffff;
+    }
+
+    .testimonial-author {
+      font-weight: 900;
+      color: #ffff88;
+      margin-bottom: 0.5rem;
+    }
+
+    .testimonial-rating {
+      color: #ffcc00;
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+
+      .hotel-title {
+        font-size: 1.5rem;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+    <a class="logo" onclick="history.back()">← 🌊 Назад</a>
+    <h1 style="font-size: 1.2rem;">Soneva Jani Overwater</h1>
+  </div>
+</header>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a onclick="window.location.href='number2.html'">Главная</a>
+    <span>/</span>
+    <span>Soneva Jani Overwater</span>
+  </div>
+
+  <div class="hero-section">
+    <div class="hero-image">
+      <img src="https://blog-cdn.aviata.kz/posts/thumbnails/0_4a1a8c038df6bb5994b1083222d7ac431563f76d.webp" alt="Soneva Jani">
+    </div>
+    <div class="hotel-header">
+      <h1 class="hotel-title">Soneva Jani Overwater</h1>
+      <div class="rating">
+        <i class="fa-solid fa-star star"></i>
+        <i class="fa-solid fa-star star"></i>
+        <i class="fa-solid fa-star star"></i>
+        <i class="fa-solid fa-star star"></i>
+        <i class="fa-solid fa-star star"></i>
+        <span style="color: #a0ffff; margin-left: 0.5rem;">4.99 (285 отзывов)</span>
+      </div>
+      <p style="color: #ffff88; margin-bottom: 1rem;">📍 Атолл Нуну, Мальдивы</p>
+      <p style="color: #e0ffff; line-height: 1.6; margin-bottom: 1rem;">Легендарный люкс-курорт с виллами, имеющими откидные крыши для наблюдения звезд и подводным спальным местом. Высший уровень приватности и сервиса.</p>
+      <div class="price-section">
+        <div class="price-label">💰 Стоимость проживания</div>
+        <div class="price-value">1,850 USD</div>
+        <div class="price-per-night">/ночь</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery">
+    <h2 class="gallery-title">📸 Фотогалерея</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://blog-cdn.aviata.kz/posts/thumbnails/0_4a1a8c038df6bb5994b1083222d7ac431563f76d.webp" alt="Откидное стекло">
+      </div>
+      <div class="gallery-item">
+        <img src="https://blog-cdn.aviata.kz/blog/posts/optimized/0_3b822fe4945b1254a1b30bc7d8b05d6fb43bb56b.png.webp" alt="Подводное спальное место">
+      </div>
+      <div class="gallery-item">
+        <img src="https://blog-cdn.aviata.kz/blog/posts/optimized/0_64c4399142f717b6a9727dce7cb4cc56b37702ea.png.webp" alt="Бассейн виллы">
+      </div>
+      <div class="gallery-item">
+        <img src="https://blog-cdn.aviata.kz/blog/posts/optimized/0_04809a69e5429abb991983ac538cde85c37a7b70.png.webp" alt="Ресторан">
+      </div>
+      <div class="gallery-item">
+        <img src="https://blog-cdn.aviata.kz/blog/posts/optimized/0_6cf3a24744b9f6421559b507dd21a40f9fee2567.png.webp" alt="СПА центр">
+      </div>
+      <div class="gallery-item">
+        <img src="https://maldives.ru/upload/iblock/930/0gyo28wtrgpbq5053elc4apy9wy5h51j/The-Standard-Huruvalhi-Maldives.jpeg" alt="Лагуна ночью">
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2 class="info-title"><i class="fa-solid fa-info-circle"></i> Основная информация</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-value">24</div>
+        <div class="info-card-label">Номеров/вилл</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-value">250 км²</div>
+        <div class="info-card-label">Площадь курорта</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-value">2011</div>
+        <div class="info-card-label">Год открытия</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-value">5-★★</div>
+        <div class="info-card-label">Люкс</div>
+      </div>
+    </div>
+    <h3 style="color: #ffff88; margin-bottom: 1rem; margin-top: 2rem;">📝 О курорте</h3>
+    <p class="description">Soneva Jani — легендарный курорт-мечта, является одним из самых узнаваемых и желанных мест проживания на Мальдивах. Это уникальное место, где роскошь встречается с инновациями. Каждая вилла оснащена откидной стеклянной крышей, которая открывается прямо над кроватью, позволяя наблюдать звезды и закаты без движения. Подводное спальное место еще больше добавляет магии — вы просыпаетесь среди рифа с рыбками за панорамным окном!</p>
+  </div>
+
+  <div class="info-section">
+    <h2 class="info-title"><i class="fa-solid fa-star-of-david"></i> Удобства и услуги</h2>
+    <div class="facilities-list">
+      <div class="facility-item">
+        <div class="facility-icon">✨</div>
+        <div>Откидное стеклянное небо для наблюдения звезд</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">🐠</div>
+        <div>Подводное спальное место с видом на риф</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">🎬</div>
+        <div>Личный кинотеатр в каждой вилле</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">🛁</div>
+        <div>Позолоченная сантехника премиум-класса</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">💆</div>
+        <div>Спа-центр мирового класса</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">📚</div>
+        <div>Многоуровневая библиотека</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">🍷</div>
+        <div>Винотека с редкими винами</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">🧘</div>
+        <div>Йога-студия с инструкторами</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">👨‍🍳</div>
+        <div>Шеф-повар ресторана \"Джеду\"</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">🚁</div>
+        <div>Трансфер на гидросамолете</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">🏖️</div>
+        <div>Приватные пляжи</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">🚀</div>
+        <div>Персональный дворецкий 24/7</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2 class="info-title"><i class="fa-solid fa-person-hiking"></i> Активности и развлечения</h2>
+    <div class="facilities-list">
+      <div class="facility-item">
+        <div class="facility-icon">🤿</div>
+        <div>Дайвинг с гидом у подводной виллы</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">🐚</div>
+        <div>Ночное снорклинг с биолюминесценцией</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">🎣</div>
+        <div>Ночная и дневная рыбалка</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">🚤</div>
+        <div>Водные спорты и экскурсии</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">🧘‍♀️</div>
+        <div>Медитация на пляже</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">🎨</div>
+        <div>Кулинарные мастер-классы</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">🌅</div>
+        <div>Ужин на приватном острове</div>
+      </div>
+      <div class="facility-item">
+        <div class="facility-icon">📸</div>
+        <div>Фотосессии на закате</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonials">
+    <h2 class="info-title"><i class="fa-solid fa-comments"></i> Отзывы гостей</h2>
+    <div class="testimonial">
+      <div class="testimonial-author">Элеонора А., Швейцария</div>
+      <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+      <p>"Лучший опыт в моей жизни! Подводное спальное место — это не просто роскошь, это переживание, которое изменило мою жизнь. Каждый персонал курорта превосходен. Спасибо!"</p>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-author">Владимир С., Россия</div>
+      <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+      <p>"Soneva Jani — это настоящая сказка! Откидная крыша, звезды ночью, лучший сервис. Это не просто отель, это произведение искусства. Рекомендую всем, кто ищет абсолютный люкс."</p>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-author">Ирина В., Украина</div>
+      <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+      <p>"Просто волшебно! Каждый момент здесь особенный. Персонал помнит все ваши предпочтения с первого дня. Это не просто отпуск, это жизнь мечты. Я буду возвращаться сюда снова!"</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="window.open('https://wa.me/996508666376', '_blank')">
+      📲 Забронировать сейчас
+    </button>
+    <button class="btn btn-secondary" onclick="alert('Добавлено в избранное! ❤️')">
+      ❤️ Добавить в избранное
+    </button>
+    <button class="btn btn-secondary" onclick="window.open('mailto:info@stayvivid.com')">
+      📧 Написать вопрос
+    </button>
+  </div>
+</div>
+
+<footer style="text-align: center; padding: 2rem; margin-top: 3rem; border-top: 2px solid #00f7ff; color: #a0ffff;">
+  <p>© 2026 StayVivid — мальдивское волшебство</p>
+  <p style="margin-top: 0.5rem; font-size: 0.9rem;">Демо-сайт с вымышленными контактами для примера</p>
+</footer>
+</body>
+</html>

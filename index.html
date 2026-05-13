@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>StayVivid Maldives — райское бронирование | Ярко-голубые грезы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Syne:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #021a3b;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* ----- АНИМИРОВАННЫЙ ФОТО-ФОН (4 изображения с плавным переливанием) ----- */
+    .slideshow-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center center;
+      opacity: 0;
+      animation: fadeInOut 6s infinite;
+      filter: brightness(0.9) saturate(1.2);
+    }
+
+    .slide:nth-child(1) { animation-delay: 0s; }
+    .slide:nth-child(2) { animation-delay: 1.5s; }
+    .slide:nth-child(3) { animation-delay: 3s; }
+    .slide:nth-child(4) { animation-delay: 4.5s; }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; }
+      8% { opacity: 1; }
+      25% { opacity: 1; }
+      33% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    /* Дополнительная аква-дымка для яркости и читаемости текста */
+    .slideshow-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(0, 180, 255, 0.25), rgba(0, 50, 100, 0.5));
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Главные цвета */
+    :root {
+      --aqua-bright: #00f7ff;
+      --turquoise: #2df2ff;
+      --coral-maldives: #ff6e9f;
+      --gold-sand: #ffd966;
+      --deep-blue: #003b6f;
+      --glass-bg: rgba(0, 255, 255, 0.12);
+      --card-border-glow: rgba(0, 247, 255, 0.7);
+    }
+
+    /* Остальной стиль — яркий аква-дизайн, 3D эффекты */
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Навбар */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 110;
+      backdrop-filter: blur(18px);
+      background: rgba(0, 40, 70, 0.75);
+      border-bottom: 3px solid var(--aqua-bright);
+      box-shadow: 0 8px 30px rgba(0, 200, 255, 0.3);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 900;
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, #aaffff, #00f0ff, #2bffaa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+      transition: 0.2s;
+    }
+    .logo:hover { transform: scale(1.02); text-shadow: 0 0 12px cyan; }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      margin: 0 0.75rem;
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      background: rgba(0, 255, 255, 0.3);
+      box-shadow: 0 0 12px cyan;
+      transform: translateY(-3px);
+    }
+
+    /* Hero секция */
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.4rem);
+      font-weight: 900;
+      text-shadow: 0 5px 15px #004466;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #e0ffff, #2efffa, #ffbb77);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Поисковая панель — сияющий аква */
+    .search-panel {
+      background: linear-gradient(125deg, #0077becc, #00b3cccc, #005f8ccc);
+      backdrop-filter: blur(12px);
+      border: 2px solid var(--aqua-bright);
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 20px 35px rgba(0, 200, 255, 0.4), inset 0 1px 0 rgba(255,255,255,0.5);
+      transition: all 0.3s;
+    }
+    .search-panel:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 45px rgba(0, 210, 255, 0.6);
+    }
+
+    .field input, .field select {
+      background: rgba(0, 30, 60, 0.7);
+      border: 1.5px solid var(--aqua-bright);
+      color: white;
+      border-radius: 28px;
+      padding: 0.7rem 1rem;
+      width: 100%;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: #ffff88;
+      box-shadow: 0 0 0 3px rgba(255, 255, 100, 0.6);
+    }
+
+    .btn-primary {
+      background: linear-gradient(95deg, #00e0ff, #0088ff, #0af);
+      border: none;
+      color: #011a2b;
+      font-weight: 900;
+      font-size: 1.2rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      box-shadow: 0 6px 0 #005c8a;
+      transition: 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 0 #005c8a;
+      background: linear-gradient(95deg, #4affff, #1e9eff);
+    }
+
+    /* Карточки отелей: аква-гламур */
+    .hotel-card {
+      background: linear-gradient(145deg, #0b3e5e, #01273f);
+      border: 2px solid var(--card-border-glow);
+      border-radius: 2rem;
+      backdrop-filter: blur(3px);
+      transition: 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      overflow: hidden;
+    }
+    .hotel-card:hover {
+      transform: translateY(-18px) rotateX(4deg) scale(1.02);
+      border-color: #fff2a0;
+      box-shadow: 0 35px 50px rgba(0, 255, 255, 0.5);
+    }
+
+    .thumb img {
+      transition: 0.5s;
+    }
+    .hotel-card:hover .thumb img {
+      transform: scale(1.12);
+    }
+
+    .badge {
+      background: linear-gradient(95deg, #00ffff, #ff99cc);
+      color: #001f33;
+      font-weight: 900;
+    }
+
+    .price {
+      color: #ffe484;
+      text-shadow: 0 0 6px #ffcc00;
+    }
+
+    .book-mini {
+      background: linear-gradient(90deg, var(--aqua-bright), #ffbc6e);
+      color: #002a44;
+      font-weight: 900;
+      border: none;
+    }
+
+    .city-chip {
+      background: linear-gradient(135deg, #0099ff, #6f00ff);
+      border: 2px solid #afff;
+      color: white;
+      font-weight: bold;
+    }
+    .city-chip:hover {
+      transform: translateY(-8px);
+      background: linear-gradient(135deg, #00ddff, #ff66c0);
+      box-shadow: 0 10px 20px cyan;
+    }
+
+    .section-title {
+      background: linear-gradient(120deg, #c0ffff, #00f0ff, #ffd966);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+    }
+
+    .filter-btn {
+      background: rgba(0, 200, 230, 0.3);
+      border: 1px solid cyan;
+    }
+    .filter-btn.active {
+      background: cyan;
+      color: #001f33;
+      box-shadow: 0 0 15px cyan;
+    }
+
+    footer {
+      background: rgba(0, 30, 55, 0.8);
+      backdrop-filter: blur(10px);
+      border-top: 2px solid cyan;
+    }
+
+    /* Модалка */
+    .modal-overlay {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(12px);
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal {
+      background: linear-gradient(145deg, #006994, #003d66);
+      border: 2px solid #0ff;
+      border-radius: 2rem;
+      position: relative;
+      max-width: 600px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ФОТОСЛАЙДЕР ФОН: 4 МАЛЬДИВСКИХ ФОТО, ПЛАВНОЕ ПЕРЕЛИВАНИЕ -->
+<div class="slideshow-bg">
+  <div class="slide" style="background-image: url('https://maldives.ru/upload/iblock/930/0gyo28wtrgpbq5053elc4apy9wy5h51j/The-Standard-Huruvalhi-Maldives.jpeg');"></div>
+  <div class="slide" style="background-image: url('https://guruturizma.ru/wp-content/uploads/2019/08/Cora-Cora-Maldives1.jpeg');"></div>
+  <div class="slide" style="background-image: url('https://www.flagman.travel/upload/medialibrary/6e3/6e39e8279bc7c26fc019ab9e6f265749.jpg');"></div>
+  <div class="slide" style="background-image: url('https://media-cdn.tripadvisor.com/media/photo-s/2c/f5/fc/37/caption.jpg');"></div>
+</div>
+
+<header>
+  <div class="nav-inner">
+    <a href="#" class="logo">🌊 HotelSpaces • Мальдивы</a>
+    <nav class="nav-links">
+      <a href="#catalog"><i class="fa-regular fa-compass"></i> Курорты</a>
+      <a href="#cities"><i class="fa-regular fa-map"></i> Атоллы</a>
+      <a href="#about"><i class="fa-regular fa-sun"></i> О нас</a>
+      <a href="https://wa.me/996508666376"><i class="fa-regular fa-envelope"></i> Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero" style="margin: 2rem 0 2rem 0;">
+    <div class="hero-grid">
+      <div>
+        <h1>Мальдивы — <span>бирюзовая сказка</span><br>Отели над лагуной</h1>
+        <p>Элитные виллы на воде, белоснежные пляжи, яркие закаты — демо-бронирование с 3D эффектом. Погрузись в рай!</p>
+      </div>
+      <form class="search-panel" id="searchForm">
+        <div class="search-fields" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 1rem;">
+          <div class="field"><label for="city">🌴 Атолл / Курортная зона</label><select id="city"><option value="">Любой райский уголок</option><option>Северный Мале</option><option>Южный Мале</option><option>Атолл Ари</option><option>Атолл Баа</option><option>Атолл Лавиани</option><option>Атолл Нуну</option><option>Виллы на воде</option><option>Остров Маафуши</option></select></div>
+          <div class="field"><label for="checkin">📅 Заезд</label><input type="date" id="checkin"></div>
+          <div class="field"><label for="checkout">📅 Выезд</label><input type="date" id="checkout"></div>
+          <div class="field"><label for="budget">💰 Бюджет (USD/ночь)</label><select id="budget"><option>Любой</option><option>до 300$</option><option>300–700$</option><option>700–1500$</option><option>1500$+</option></select></div>
+          <button type="button" class="btn-primary" id="searchBtn"><i class="fa-regular fa-star"></i> Найти рай</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <h2 class="section-title"><i class="fa-regular fa-water"></i> Элитные резиденции Мальдив</h2>
+    <p style="color:#ebf5ff; margin-bottom:1rem;">✨ Фильтры по удобствам — каждая карточка мерцает бирюзой</p>
+    <div class="filters" id="filters" style="display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 1.5rem;"></div>
+    <div class="toolbar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+      <span class="count-badge"><i class="fa-regular fa-sun"></i> Райских вариантов: <strong id="visibleCount">12</strong></span>
+      <select id="sortSelect" style="background:#003f66; color:white; border:1px solid cyan; border-radius:2rem; padding:0.4rem 1rem;">
+        <option value="rating">⭐ По рейтингу</option>
+        <option value="price-asc">💰 Сначала бюджетнее</option>
+        <option value="price-desc">🔥 Роскошные первыми</option>
+        <option value="name">🏖 По названию</option>
+      </select>
+    </div>
+    <div class="hotels-grid" id="hotelsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 2rem;"></div>
+  </section>
+
+  <section class="cities" id="cities" style="margin-top: 3rem;">
+    <h2 class="section-title"><i class="fa-regular fa-flag"></i> Атоллы Мальдив — найди свой рай</h2>
+    <div class="city-chips" id="cityChips" style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1rem 0 1.5rem;"></div>
+  </section>
+
+  <section id="about" style="margin-top: 2rem; padding: 1.8rem; border-radius: 2rem; background: rgba(0, 150, 200, 0.25); backdrop-filter: blur(15px); border: 1px solid cyan;">
+    <h2 class="section-title"><i class="fa-regular fa-sparkles"></i> О StayVivid Maldives</h2>
+    <p style="color:#f0fcff;">Самые невероятные виллы над бирюзовой водой, персонализированный сервис, анимация и романтика. Бронируй мечту прямо сейчас!</p>
+  </section>
+</div>
+
+<footer style="text-align: center; padding: 2rem; margin-top: 2rem;">© 2026 StayVivid — мальдивское волшебство. Демо-бронирование, мир ярких эмоций 🌊</footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal" style="max-width: 800px; max-height: 90vh; overflow-y: auto;">
+    <button style="position: absolute; top: 1rem; right: 1rem; background: rgba(255,255,255,0.2); border: none; color: white; font-size: 1.5rem; cursor: pointer; width: 2.5rem; height: 2.5rem; border-radius: 50%;" id="modalClose">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+  // ---------- НОВЫЙ АССОРТИМЕНТ ОТЕЛЕЙ (МАЛЬДИВЫ) ЯРКИЙ ----------
+  const AMENITIES = [
+    { id: 'overwater', label: 'Вилла на воде', icon: 'fa-water' }, { id: 'spa', label: 'СПА океан', icon: 'fa-spa' },
+    { id: 'infinityPool', label: 'Инфинити бассейн', icon: 'fa-swimming-pool' }, { id: 'reef', label: 'Дом риф', icon: 'fa-fish' },
+    { id: 'butler', label: 'Личный дворецкий', icon: 'fa-user-tie' }, { id: 'breakfast', label: 'Завтрак в вилле', icon: 'fa-mug-hot' },
+    { id: 'yacht', label: 'Трансфер яхтой', icon: 'fa-ship' }, { id: 'diving', label: 'Дайвинг центр', icon: 'fa-mask-snorkel' },
+    { id: 'sunset', label: 'Вид на закат', icon: 'fa-sun' }, { id: 'privateBeach', label: 'Приватный пляж', icon: 'fa-umbrella-beach' }
+  ];
+
+  const HOTELS = [
+    { id: 1, name: 'Soneva Jani Overwater', city: 'Атолл Нуну', price: 1850, rating: 4.99, img: 'https://blog-cdn.aviata.kz/posts/thumbnails/0_4a1a8c038df6bb5994b1083222d7ac431563f76d.webp', tags: ['overwater','spa','infinityPool','butler','sunset','privateBeach'], badge: '5* Люкс', description: 'Самая известная вилла над водой с подводным спальным местом. Полная приватность, личный дворецкий, собственное джакузи прямо над лагуной.', images: ['https://blog-cdn.aviata.kz/posts/thumbnails/0_4a1a8c038df6bb5994b1083222d7ac431563f76d.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_3b822fe4945b1254a1b30bc7d8b05d6fb43bb56b.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_64c4399142f717b6a9727dce7cb4cc56b37702ea.png.webp'], detailPage: 'detail-soneva.html' },
+    { id: 2, name: 'Gili Lankanfushi', city: 'Северный Мале', price: 2200, rating: 4.98, img: 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_3b822fe4945b1254a1b30bc7d8b05d6fb43bb56b.png.webp', tags: ['overwater','butler','reef','diving','privateBeach'], badge: 'Романтика', description: 'Легендарное место для медовых месяцев. 45 вилл на воде, каждая с откидным окном в лагуну. Дайвинг прямо из виллы.', images: ['https://blog-cdn.aviata.kz/blog/posts/optimized/0_3b822fe4945b1254a1b30bc7d8b05d6fb43bb56b.png.webp', 'https://blog-cdn.aviata.kz/posts/thumbnails/0_4a1a8c038df6bb5994b1083222d7ac431563f76d.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_04809a69e5429abb991983ac538cde85c37a7b70.png.webp'] },
+    { id: 3, name: 'Anantara Kihavah', city: 'Атолл Баа', price: 1450, rating: 4.9, img: 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_64c4399142f717b6a9727dce7cb4cc56b37702ea.png.webp', tags: ['infinityPool','spa','overwater','breakfast','sunset'], badge: 'VIP Вилла', description: 'Экклюзивный курорт с люминесцентными пляжами. Инфинити-бассейн, прямой доступ к рифу. Множество специалистов по спа.', images: ['https://blog-cdn.aviata.kz/blog/posts/optimized/0_64c4399142f717b6a9727dce7cb4cc56b37702ea.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_6cf3a24744b9f6421559b507dd21a40f9fee2567.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_04809a69e5429abb991983ac538cde85c37a7b70.png.webp'] },
+    { id: 4, name: 'Conrad Rangali', city: 'Атолл Ари', price: 1750, rating: 4.95, img: 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_04809a69e5429abb991983ac538cde85c37a7b70.png.webp', tags: ['overwater','diving','reef','butler','yacht'], badge: 'Икона', description: 'Знаменитый подводный ресторан Ithaa. Виллы с приватным гидромассажем, возможность ночного дайвинга, трансфер на яхте.', images: ['https://blog-cdn.aviata.kz/blog/posts/optimized/0_04809a69e5429abb991983ac538cde85c37a7b70.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_6cf3a24744b9f6421559b507dd21a40f9fee2567.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_3b822fe4945b1254a1b30bc7d8b05d6fb43bb56b.png.webp'] },
+    { id: 5, name: 'The Muraka', city: 'Южный Мале', price: 4900, rating: 5.0, img: 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_6cf3a24744b9f6421559b507dd21a40f9fee2567.png.webp', tags: ['overwater','butler','infinityPool','privateBeach','spa','sunset'], badge: 'Подводная вилла', description: 'Уникальная полностью подводная спальня на дне лагуны. Полная автоматизация, персональный шеф-повар, премиум спа с видом на рифы.', images: ['https://blog-cdn.aviata.kz/blog/posts/optimized/0_6cf3a24744b9f6421559b507dd21a40f9fee2567.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_64c4399142f717b6a9727dce7cb4cc56b37702ea.png.webp', 'https://maldives.ru/upload/iblock/930/0gyo28wtrgpbq5053elc4apy9wy5h51j/The-Standard-Huruvalhi-Maldives.jpeg'] },
+    { id: 6, name: 'Reethi Rah', city: 'Атолл Лавиани', price: 1650, rating: 4.88, img: 'https://maldives.ru/upload/iblock/930/0gyo28wtrgpbq5053elc4apy9wy5h51j/The-Standard-Huruvalhi-Maldives.jpeg', tags: ['privateBeach','spa','diving','reef','breakfast'], badge: 'Эко-роскошь', description: 'Пионер экологичного туризма на Мальдивах. Премиум СПА, подводные джакузи, морская биология центр. Ужин на пляже.', images: ['https://maldives.ru/upload/iblock/930/0gyo28wtrgpbq5053elc4apy9wy5h51j/The-Standard-Huruvalhi-Maldives.jpeg', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_3b822fe4945b1254a1b30bc7d8b05d6fb43bb56b.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_04809a69e5429abb991983ac538cde85c37a7b70.png.webp'] },
+    { id: 7, name: 'Milaidhoo Island', city: 'Атолл Баа', price: 1390, rating: 4.92, img: 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_3b822fe4945b1254a1b30bc7d8b05d6fb43bb56b.png.webp', tags: ['overwater','privateBeach','sunset','breakfast','infinityPool'], badge: 'Бутик', description: 'Малый приватный остров с 36 виллами. Интимная атмосфера, гастрономический центр, керамическая студия, йога под звезды.', images: ['https://blog-cdn.aviata.kz/blog/posts/optimized/0_3b822fe4945b1254a1b30bc7d8b05d6fb43bb56b.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_64c4399142f717b6a9727dce7cb4cc56b37702ea.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_04809a69e5429abb991983ac538cde85c37a7b70.png.webp'] },
+    { id: 8, name: 'Ozen Reserve Bolifushi', city: 'Южный Мале', price: 1980, rating: 4.96, img: 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_64c4399142f717b6a9727dce7cb4cc56b37702ea.png.webp', tags: ['overwater','butler','yacht','spa','reef'], badge: 'Президентский', description: 'Ультралюкс отель 5-звезд. Президентская вилла на острове, 3 ресторана, спа-центр 5000м², трансфер на частной яхте.', images: ['https://blog-cdn.aviata.kz/blog/posts/optimized/0_64c4399142f717b6a9727dce7cb4cc56b37702ea.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_6cf3a24744b9f6421559b507dd21a40f9fee2567.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_3b822fe4945b1254a1b30bc7d8b05d6fb43bb56b.png.webp'] },
+    { id: 9, name: 'Fushifaru Maldives', city: 'Атолл Лавиани', price: 890, rating: 4.75, img: 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_04809a69e5429abb991983ac538cde85c37a7b70.png.webp', tags: ['privateBeach','diving','reef','breakfast'], badge: 'Уют', description: 'Молодежный курорт для любителей дайвинга. Рифы прямо за бунгало, дайв-школа, береговые виллы, непринужденная атмосфера.', images: ['https://blog-cdn.aviata.kz/blog/posts/optimized/0_04809a69e5429abb991983ac538cde85c37a7b70.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_3b822fe4945b1254a1b30bc7d8b05d6fb43bb56b.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_64c4399142f717b6a9727dce7cb4cc56b37702ea.png.webp'] },
+    { id: 10, name: 'Kandima Maldives', city: 'Атолл Даалу', price: 670, rating: 4.65, img: 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_6cf3a24744b9f6421559b507dd21a40f9fee2567.png.webp', tags: ['infinityPool','spa','privateBeach','yacht'], badge: 'Семейный', description: '4-звездочный семейный курорт с яркой архитектурой. Инфинити-бассейн, детский клуб, многоуровневая библиотека, арт-центр. Веселая атмосфера для всех возрастов.', images: ['https://blog-cdn.aviata.kz/blog/posts/optimized/0_6cf3a24744b9f6421559b507dd21a40f9fee2567.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_3b822fe4945b1254a1b30bc7d8b05d6fb43bb56b.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_64c4399142f717b6a9727dce7cb4cc56b37702ea.png.webp'], detailPage: 'detail-kandima.html' },
+    { id: 11, name: 'W Maldives', city: 'Атолл Ари', price: 1250, rating: 4.85, img: 'https://blog-cdn.aviata.kz/posts/thumbnails/0_4a1a8c038df6bb5994b1083222d7ac431563f76d.webp', tags: ['overwater','sunset','diving','reef','butler'], badge: 'Модный', description: 'Стильный модный курорт для молодежи. DJ виллы, ночная жизнь, спортивные мероприятия, острова для вечеринок, кулинарный центр.', images: ['https://blog-cdn.aviata.kz/posts/thumbnails/0_4a1a8c038df6bb5994b1083222d7ac431563f76d.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_04809a69e5429abb991983ac538cde85c37a7b70.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_6cf3a24744b9f6421559b507dd21a40f9fee2567.png.webp'] },
+    { id: 12, name: 'Six Senses Laamu', city: 'Атолл Лааму', price: 1090, rating: 4.89, img: 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_3b822fe4945b1254a1b30bc7d8b05d6fb43bb56b.png.webp', tags: ['overwater','spa','reef','privateBeach','sunset'], badge: 'Эко-люкс', description: 'Экологичный курорт нового поколения. Солнечные панели, СПА с органическими средствами, медитация йога, премиум дайнинг.', images: ['https://blog-cdn.aviata.kz/blog/posts/optimized/0_3b822fe4945b1254a1b30bc7d8b05d6fb43bb56b.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_04809a69e5429abb991983ac538cde85c37a7b70.png.webp', 'https://blog-cdn.aviata.kz/blog/posts/optimized/0_6cf3a24744b9f6421559b507dd21a40f9fee2567.png.webp'] }
+  ];
+
+  let activeFilters = new Set();
+  const filtersDiv = document.getElementById('filters');
+  const gridDiv = document.getElementById('hotelsGrid');
+  const visibleSpan = document.getElementById('visibleCount');
+  const sortSelectDom = document.getElementById('sortSelect');
+  const citySelectDom = document.getElementById('city');
+
+  function amenityLabel(id) { return AMENITIES.find(a => a.id === id)?.label || id; }
+
+  // Генерация фильтров
+  AMENITIES.forEach(a => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn';
+    btn.style.cssText = "background: rgba(0, 200, 240, 0.3); border-radius: 40px; padding: 0.5rem 1rem; font-weight: bold; color: white; border: 1px solid #0ff; transition: all 0.2s;";
+    btn.innerHTML = `<i class="fa-solid ${a.icon}"></i> ${a.label}`;
+    btn.dataset.filter = a.id;
+    btn.addEventListener('click', () => {
+      if (activeFilters.has(a.id)) activeFilters.delete(a.id); else activeFilters.add(a.id);
+      btn.classList.toggle('active', activeFilters.has(a.id));
+      renderHotels();
+    });
+    filtersDiv.appendChild(btn);
+  });
+
+  // Чипсы атоллов (для быстрого выбора)
+  const maldivesAtolls = ["Северный Мале","Южный Мале","Атолл Ари","Атолл Баа","Атолл Лавиани","Атолл Нуну","Виллы на воде","Атолл Даалу"];
+  const chipContainer = document.getElementById('cityChips');
+  maldivesAtolls.forEach(c => {
+    const chip = document.createElement('button');
+    chip.className = 'city-chip';
+    chip.style.cssText = "background: linear-gradient(135deg,#0aa,#06c); border-radius: 2rem; padding: 0.6rem 1.2rem; font-weight: bold; cursor: pointer; transition: 0.2s; margin: 0.2rem;";
+    chip.textContent = c;
+    chip.addEventListener('click', () => { citySelectDom.value = c; renderHotels(); document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' }); });
+    chipContainer.appendChild(chip);
+  });
+
+  function matchesFilters(h) {
+    const cityVal = citySelectDom.value;
+    if (cityVal && h.city !== cityVal) return false;
+    for (let f of activeFilters) if (!h.tags.includes(f)) return false;
+    // дополнительный бюджет (из выпадающего, но оставляем базовую фильтрацию)
+    const budgetVal = document.getElementById('budget').value;
+    if (budgetVal !== 'Любой') {
+      if (budgetVal === 'до 300$' && h.price >= 300) return false;
+      if (budgetVal === '300–700$' && (h.price < 300 || h.price > 700)) return false;
+      if (budgetVal === '700–1500$' && (h.price < 700 || h.price > 1500)) return false;
+      if (budgetVal === '1500$+' && h.price < 1500) return false;
+    }
+    return true;
+  }
+
+  function getSorted(list) {
+    const mode = sortSelectDom.value;
+    const arr = [...list];
+    if (mode === 'rating') arr.sort((a,b)=>b.rating - a.rating);
+    else if (mode === 'price-asc') arr.sort((a,b)=>a.price - b.price);
+    else if (mode === 'price-desc') arr.sort((a,b)=>b.price - a.price);
+    else arr.sort((a,b)=>a.name.localeCompare(b.name, 'ru'));
+    return arr;
+  }
+
+  function openModal(hotel) {
+    if (hotel.detailPage) {
+      window.location.href = hotel.detailPage;
+      return;
+    }
+    const checkin = document.getElementById('checkin').value || 'завтра';
+    const checkout = document.getElementById('checkout').value || 'через райские дни';
+    const imagesHtml = hotel.images.map((img, i) => `<div style="flex: 0 0 100%; height: 300px; overflow: hidden; border-radius: 1rem; margin-bottom: 1rem;"><img src="${img}" alt="Фото ${i+1}" style="width:100%; height:100%; object-fit:cover;"></div>`).join('');
+    
+    document.getElementById('modalContent').innerHTML = `
+      <div style="padding: 2rem;">
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem; background: linear-gradient(135deg, #c0ffff, #00f0ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">${hotel.name}</h2>
+        <div style="display: flex; gap: 2rem; align-items: center; margin-bottom: 1rem; font-size: 0.95rem; color: #a0ffff;">
+          <span><i class="fa-solid fa-location-dot"></i> ${hotel.city}</span>
+          <span><i class="fa-solid fa-star" style="color: gold;"></i> ${hotel.rating}</span>
+          <span style="background: #ffcc44; color: #002; padding: 0.3rem 1rem; border-radius: 20px; font-weight: 900;">${hotel.badge}</span>
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 2px solid rgba(0, 255, 255, 0.3);">
+          <img src="${hotel.img}" alt="${hotel.name}" style="width: 200px; height: 150px; border-radius: 1rem; object-fit: cover; box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);">
+          <div>
+            <h3 style="color: #ffff88; margin-bottom: 0.8rem; font-size: 1.3rem;">✨ ${hotel.description}</h3>
+            <p style="color: #e0ffff; font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>Цена:</strong> <span style="color: #ffe484; font-size: 1.4rem;">${hotel.price.toLocaleString()} USD</span><span style="color: #a0d0ff;">/ночь</span></p>
+            <p style="color: #e0ffff; font-size: 0.95rem;"><strong>Заезд:</strong> ${checkin} | <strong>Выезд:</strong> ${checkout}</p>
+          </div>
+        </div>
+        
+        <div style="margin-bottom: 1.5rem;">
+          <h3 style="color: #ffff88; margin-bottom: 1rem; font-size: 1.2rem;">📸 Фотогалерея</h3>
+          <div style="display: flex; overflow-x: auto; gap: 1rem; padding-bottom: 1rem;">
+            ${imagesHtml}
+          </div>
+        </div>
+        
+        <div style="margin-bottom: 1.5rem;">
+          <h3 style="color: #ffff88; margin-bottom: 1rem; font-size: 1.2rem;">✨ Удобства</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+            ${hotel.tags.map(t => {
+              const amenity = AMENITIES.find(a => a.id === t);
+              return `<span style="background: linear-gradient(135deg, rgba(0,255,255,0.3), rgba(255,180,100,0.2)); border: 1px solid #0ff; padding: 0.6rem 1.2rem; border-radius: 30px; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid ${amenity.icon}"></i> ${amenity.label}</span>`;
+            }).join('')}
+          </div>
+        </div>
+        
+        <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+          <button class="btn-primary" onclick="window.open('https://wa.me/996508666376', '_blank')" style="padding: 0.8rem 2rem; font-size: 1.1rem;">📲 Забронировать в WhatsApp</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function renderHotels() {
+    const filtered = HOTELS.filter(matchesFilters);
+    const sorted = getSorted(filtered);
+    gridDiv.innerHTML = '';
+    sorted.forEach(h => {
+      const card = document.createElement('article');
+      card.className = 'hotel-card';
+      card.style.cssText = "border-radius: 2rem; overflow: hidden; background: linear-gradient(125deg,#0e527a,#003755); box-shadow: 0 20px 35px rgba(0,0,0,0.3); transition: all 0.3s; cursor: pointer;";
+      card.innerHTML = `
+        <div class="thumb" style="position: relative; height: 210px; overflow: hidden;"><img src="${h.img}" alt="${h.name}" style="width:100%; height:100%; object-fit:cover;"><span class="badge" style="position: absolute; top: 1rem; left: 1rem; background: #ffcc44; color:#002; padding:0.3rem 1rem; border-radius: 40px; font-weight:900;">${h.badge}</span><button class="fav" style="position:absolute; bottom:1rem; right:1rem; background: rgba(0,0,0,0.5); border:none; border-radius: 50%; width: 2.2rem; height:2.2rem; color:white; cursor: pointer;"><i class="fa-regular fa-heart"></i></button></div>
+        <div class="body" style="padding: 1.2rem 1.2rem 1.5rem;"><h3 style="font-size:1.5rem;">${h.name}</h3><div class="meta" style="display:flex; gap:0.8rem; margin:0.4rem 0;"><span><i class="fa-solid fa-location-dot"></i> ${h.city}</span><span><i class="fa-solid fa-star" style="color:gold;"></i> ${h.rating}</span></div>
+        <div class="tags" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0;">${h.tags.map(t => `<span style="background: rgba(0,255,255,0.25); border-radius: 20px; padding: 0.2rem 0.9rem; font-size:0.75rem;">${amenityLabel(t)}</span>`).join('')}</div>
+        <div class="footer-row" style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem;"><div class="price" style="font-size:1.7rem; font-weight:800;">${h.price.toLocaleString()} <small style="font-size:0.8rem;">USD</small><span style="font-size:0.7rem;">/ночь</span></div><button class="book-mini" data-book="${h.id}" style="padding:0.6rem 1.2rem; border-radius: 2rem; cursor:pointer;">Бронировать 🌊</button></div>
+      `;
+      
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.book-mini') || e.target.closest('.fav')) return;
+        openModal(h);
+      });
+      
+      gridDiv.appendChild(card);
+    });
+
+    document.querySelectorAll('.book-mini').forEach(btn => {
+      btn.addEventListener('click', (e) => { 
+        e.stopPropagation(); 
+        window.open('https://wa.me/996508666376', '_blank');
+      });
+    });
+    document.querySelectorAll('.fav').forEach(btn => {
+      btn.addEventListener('click', (e) => { 
+        e.stopPropagation(); 
+        const icon = btn.querySelector('i'); 
+        icon.classList.toggle('fa-regular'); 
+        icon.classList.toggle('fa-solid'); 
+        btn.style.color = icon.classList.contains('fa-solid') ? '#ff77aa' : ''; 
+      });
+    });
+    visibleSpan.textContent = sorted.length;
+  }
+
+  document.getElementById('modalClose').addEventListener('click', ()=>document.getElementById('modal').classList.remove('open'));
+  document.getElementById('modal').addEventListener('click', e=>{ if(e.target===document.getElementById('modal')) document.getElementById('modal').classList.remove('open'); });
+  sortSelectDom.addEventListener('change', renderHotels);
+  citySelectDom.addEventListener('change', renderHotels);
+  document.getElementById('searchBtn').addEventListener('click', ()=>{ document.getElementById('catalog').scrollIntoView({behavior:'smooth'}); renderHotels(); });
+  document.getElementById('searchForm').addEventListener('submit', e=>e.preventDefault());
+  document.getElementById('budget').addEventListener('change', renderHotels);
+
+  const today = new Date(); const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate()+3);
+  document.getElementById('checkin').valueAsDate = today;
+  document.getElementById('checkout').valueAsDate = tomorrow;
+
+  // Фотослайдер фон: 4 изображения с интервалом 6 секунд
+  document.addEventListener('DOMContentLoaded', () => {
+    // Slideshow now handled by CSS animation
+  });
+
+  renderHotels();
+</script>
+</body>
+</html>
